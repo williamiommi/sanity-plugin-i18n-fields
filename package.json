@@ -16,19 +16,21 @@
   },
   "license": "MIT",
   "author": "William Iommi <william.iommi@gmail.com>",
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "source": "./src/index.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.esm.js",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style-css.d.ts",
+      "browser": "./dist/style.css",
+      "style": "./dist/style.css",
+      "node": "./dist/style-css.js",
+      "default": "./dist/style-css.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
-  "source": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -37,16 +39,17 @@
     "v2-incompatible.js"
   ],
   "scripts": {
-    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
     "clean": "rimraf dist",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "run-s build",
+    "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict",
     "prepare": "husky install"
   },
   "dependencies": {
+    "@sanity/icons": "^3.0.0",
     "@sanity/incompatible-plugin": "^1.0.4",
     "@sanity/ui": "^1.7.0",
     "keen-slider": "^6.8.5"
@@ -54,11 +57,13 @@
   "devDependencies": {
     "@commitlint/cli": "^17.6.5",
     "@commitlint/config-conventional": "^17.6.5",
-    "@sanity/pkg-utils": "^2.3.3",
-    "@sanity/plugin-kit": "^3.1.7",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.1.0",
     "@sanity/semantic-release-preset": "^4.1.1",
-    "@types/react": "^18.2.13",
-    "@types/react-dom": "^18.2.7",
+    "@tsdown/css": "^0.23.9",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-is": "^18.2.0",
     "@typescript-eslint/eslint-plugin": "^5.60.0",
     "@typescript-eslint/parser": "^5.60.0",
     "eslint": "^8.43.0",
@@ -69,25 +74,52 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "husky": "^8.0.3",
     "lint-staged": "^13.2.2",
-    "node-sass": "^9.0.0",
     "npm-run-all": "^4.1.5",
-    "postcss": "^8.4.25",
     "prettier": "^2.8.8",
     "prettier-plugin-packagejson": "^2.4.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^18.2.0",
     "rimraf": "^5.0.1",
-    "rollup-plugin-postcss": "^4.0.2",
-    "sanity": "^3.14.1",
-    "styled-components": "^5.2",
-    "typescript": "^5.0.4"
+    "sanity": "^7.0.0",
+    "sass": "^1.109.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./style.css": {
+        "types": "./dist/style-css.d.ts",
+        "browser": "./dist/style.css",
+        "style": "./dist/style.css",
+        "node": "./dist/style-css.js",
+        "default": "./dist/style-css.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "inlinedDependencies": {
+    "react-is": "18.2.0"
+  },
+  "overrides": {
+    "@sanity/ui": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
   }
 }

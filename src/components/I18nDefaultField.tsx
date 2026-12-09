@@ -1,4 +1,5 @@
-import {MemberField, ObjectFieldProps} from 'sanity'
+import {ObjectFieldProps} from 'sanity'
+import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {I18nFieldType, I18nFieldsConfig} from '../types/I18nFields'
 import useSetupCssVars from '../hooks/useSetupCssVars'
 import useValidationInfo from '../hooks/useValidationInfo'
@@ -9,11 +10,13 @@ import {Stack} from '@sanity/ui'
 import DropdownWrapper from './Dropdown/Dropdown.Wrapper'
 import useMembersInfo from '../hooks/useMembersInfo'
 
-const I18nDefaultField = (
-  props: ObjectFieldProps,
-  pluginConfig: I18nFieldsConfig,
+interface I18nDefaultFieldProps {
+  fieldProps: ObjectFieldProps
+  pluginConfig: I18nFieldsConfig
   fieldType: I18nFieldType
-) => {
+}
+
+const I18nDefaultField = ({fieldProps, pluginConfig, fieldType}: I18nDefaultFieldProps) => {
   const {
     name: currentPath,
     collapsed,
@@ -22,7 +25,7 @@ const I18nDefaultField = (
     inputProps: {members},
     schemaType: {options: fieldOptions, hidden: fieldHidden, readOnly: fieldReadOnly},
     renderDefault,
-  } = props
+  } = fieldProps
   // setting up css variables
   useSetupCssVars()
   // get all validation errors, object errors and single field error
@@ -48,7 +51,7 @@ const I18nDefaultField = (
   })
 
   const DefaultRender = () => (
-    <>{renderDefault({...props, validation: mergedValidation, children: null})}</>
+    <>{renderDefault({...fieldProps, validation: mergedValidation, children: null})}</>
   )
 
   if (!availableLocales || !activeLocale) return null

@@ -25,7 +25,7 @@ An alternative way to manage localization at field level in your Sanity Studio.
 
 ## ⚡️ Features
 
-- Sanity v3 plugin.
+- Sanity Studio v6 (6.27+) and v7 plugin.
 - Field-level localization for the following Sanity types: `string`, `text`, and `number`.
 - Optional UI (slider or dropdown).
 - Locale visibility by user roles.

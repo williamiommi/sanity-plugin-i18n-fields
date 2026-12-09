@@ -51,6 +51,7 @@ const useLocalesInfo = ({
             fieldValue,
             document,
             members,
+            currentPath,
           })
         )
         // remove all possible hidden locales after restrictions
@@ -75,6 +76,7 @@ const useLocalesInfo = ({
       document,
       hasGlobalError,
       members,
+      currentPath,
     ]
   )
 
