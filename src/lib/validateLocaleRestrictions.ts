@@ -10,6 +10,7 @@ interface validateLocaleRestrictionsProps {
   fieldValue: {[key: string]: unknown}
   document: SanityDocument | undefined
   members: ObjectMember[]
+  currentPath: string
 }
 
 const validateLocaleRestrictions = ({
@@ -19,17 +20,20 @@ const validateLocaleRestrictions = ({
   currentUser,
   fieldValue,
   members,
+  currentPath,
 }: validateLocaleRestrictionsProps): InternalLocale => {
   const currentMember = (members as FieldMember[]).find((member) => member.name === locale.code)
   return {
     ...locale,
     isHidden:
       !userCan(userRoles, locale.visibleFor) ||
-      validateConditionalProperty(locale.hidden, document, currentUser, fieldValue),
+      validateConditionalProperty(locale.hidden, document, currentUser, fieldValue, [currentPath]),
     isReadOnly:
       currentMember?.field.readOnly ||
       !userCan(userRoles, locale.editableFor) ||
-      validateConditionalProperty(locale.readOnly, document, currentUser, fieldValue),
+      validateConditionalProperty(locale.readOnly, document, currentUser, fieldValue, [
+        currentPath,
+      ]),
   }
 }
 

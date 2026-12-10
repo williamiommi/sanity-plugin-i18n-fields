@@ -1,7 +1,7 @@
 import {RefObject, useEffect, useRef, useState} from 'react'
 
 interface useWrapperHeightResponse {
-  memberRef: RefObject<HTMLDivElement>
+  memberRef: RefObject<HTMLDivElement | null>
   wrapperHeight: string
 }
 
